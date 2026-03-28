@@ -32,3 +32,36 @@
 2. 等待 Gradle 自动同步完成
 3. 找到 `backend/src/main/java/cn/edu/swu/rbac/DemoApplication.java`
 4. 右键 → Run 'DemoApplication'
+
+### 访问应用
+
+- **应用端口**：http://localhost:8080
+- **H2 控制台**：http://localhost:8080/h2-console
+
+### H2 控制台配置信息
+
+启动项目后，可以通过浏览器访问 H2 控制台查看数据库数据：
+
+- **JDBC URL**: `jdbc:h2:mem:rbacdb`
+- **用户名**: `root`
+- **密码**: `123`
+- **驱动类**: `org.h2.Driver`
+
+## 测试账户信息
+
+系统预置了以下测试账户（密码均为 `password123`）：
+
+| 用户名   | 密码        | 角色       | 权限说明                     |
+|----------|-------------|------------|------------------------------|
+| admin    | password123 | ROLE_ADMIN | 管理员，拥有系统全部权限     |
+| user     | password123 | ROLE_USER  | 普通用户，拥有基本查看权限   |
+| guest    | password123 | ROLE_GUEST | 访客，只有只读权限           |
+| disabled | password123 | -          | 禁用账户（用于测试禁用功能） |
+
+### 权限说明
+
+- **管理员 (ROLE_ADMIN)**: 拥有所有权限（user/role/permission/system 的 create/read/update/delete）
+- **普通用户 (ROLE_USER)**: 拥有查看权限（user:read, role:read, permission:read）
+- **访客 (ROLE_GUEST)**: 仅拥有只读权限（action=read 的权限）
+
+

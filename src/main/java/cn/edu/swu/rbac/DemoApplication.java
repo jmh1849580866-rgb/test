@@ -1,4 +1,4 @@
-package com.example.demo;
+package cn.edu.swu.rbac;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

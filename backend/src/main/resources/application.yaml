@@ -22,6 +22,18 @@ spring:
       schema-locations: classpath:database/schema.sql
       data-locations: classpath:database/data.sql
 
+# MyBatis配置
+mybatis:
+  # Mapper XML文件位置
+  mapper-locations: classpath:mapper/*.xml
+  # 实体类别名包路径
+  type-aliases-package: cn.edu.swu.rbac.model
+  configuration:
+    # 驼峰命名转换（下划线转驼峰）
+    map-underscore-to-camel-case: true
+    # 启用MyBatis日志（SQL执行日志）
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
 
 # 服务器配置
 server:

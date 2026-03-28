@@ -12,19 +12,7 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * 角色实体类
- * 表示系统中的一个角色，角色拥有多个权限
- *
- * 教学点：
- * 1. 角色层次结构：通过角色名称前缀 ROLE_ 来区分角色类型
- * 2. 命名约定：ROLE_USER, ROLE_ADMIN, ROLE_GUEST
- * 3. 多对多关系：
- *    - 与 User 多对多（通过 users 字段）
- *    - 与 Permission 多对多（通过 permissions 字段）
- * 4. JSON序列化控制：@JsonIgnore 避免循环引用
- * 5. equals() 和 hashCode()：基于 id 字段，用于在集合中去重
- */
+
 @Data
 @Builder
 @NoArgsConstructor

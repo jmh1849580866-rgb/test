@@ -13,17 +13,7 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * 权限实体类
- * 表示系统中的一个权限，采用 resource:action 模式进行权限粒度控制
- *
- * 教学点：
- * 1. 权限粒度设计：resource:action 模式
- * 2. Lombok注解使用：@Data, @Builder, @NoArgsConstructor, @AllArgsConstructor
- * 3. 验证注解：@NotBlank, @NotNull, @Size
- * 4. 多对多关系：通过 roles 字段与 Role 实体建立多对多关系
- * 5. JSON忽略：@JsonIgnore 避免序列化时的循环引用
- */
+
 @Data
 @Builder
 @NoArgsConstructor

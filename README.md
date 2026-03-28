@@ -15,3 +15,20 @@
 - **开发语言**：Java 21
 - **构建工具**：Gradle
 - **其他工具**：Lombok
+
+##  快速开始
+
+### 环境要求
+
+- ✅ JDK 21 或更高版本
+- ✅ IDEA 2025.1+（推荐）
+- ✅ Gradle 9.3.1+（或使用项目自带的 gradlew）
+
+### 运行项目
+
+#### 使用 IDEA
+
+1. 用 IDEA 打开项目根目录
+2. 等待 Gradle 自动同步完成
+3. 找到 `backend/src/main/java/cn/edu/swu/rbac/DemoApplication.java`
+4. 右键 → Run 'DemoApplication'

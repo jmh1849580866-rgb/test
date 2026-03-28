@@ -13,17 +13,7 @@ import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Set;
 
-/**
- * 用户实体类
- * 表示系统中的一个用户
- *
- * 教学点：
- * 1. 密码安全：密码字段使用 @JsonIgnore，避免在序列化时泄露
- * 2. 验证注解：@NotBlank, @Email, @Size 用于数据验证
- * 3. 多对多关系：与 Role 实体建立多对多关系
- * 4. Lombok使用：@Data, @Builder, @NoArgsConstructor, @AllArgsConstructor
- * 5. 业务方法：getPermissions() 用于获取用户的所有权限
- */
+
 @Data
 @Builder
 @NoArgsConstructor

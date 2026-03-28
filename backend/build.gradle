@@ -6,7 +6,7 @@ plugins {
 
 group = 'cn.edu.swu'
 version = '0.0.1-SNAPSHOT'
-description = 'rbac'
+description = 'Role-Based Access Control System'
 
 java {
 	toolchain {

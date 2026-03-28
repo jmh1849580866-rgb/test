@@ -19,8 +19,8 @@ spring:
   sql:
     init:
       mode: always
-      schema-locations: classpath:datebase/schema.sql
-      data-locations: classpath:datebase/data.sql
+      schema-locations: classpath:database/schema.sql
+      data-locations: classpath:database/data.sql
 
 
 # 服务器配置

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+RolePermissionMapper XML映射文件
+教学点：
+1. 批量插入 - 使用foreach实现批量操作
+2. 性能优化 - 批量操作减少数据库往返
+-->
+<mapper namespace="cn.edu.swu.rbac.mapper.RolePermissionMapper">
+
+    <!--
+    批量为角色分配权限
+    教学点：foreach循环实现批量插入
+    -->
+    <insert id="batchInsert">
+        INSERT INTO role_permission (role_id, permission_id)
+        VALUES
+        <foreach collection="permissionIds" item="permissionId" separator=",">
+            (#{roleId}, #{permissionId})
+        </foreach>
+    </insert>
+
+</mapper>

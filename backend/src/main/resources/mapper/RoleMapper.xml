@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+RoleMapper XML映射文件
+教学点：
+1. resultMap - 处理多层关系
+2. 嵌套查询 vs 嵌套结果
+3. N+1查询问题及解决方案
+4. 分步查询（懒加载）
+-->
+<mapper namespace="cn.edu.swu.rbac.mapper.RoleMapper">
+
+    <!--
+    Role基础resultMap
+    -->
+    <resultMap id="BaseResultMap" type="cn.edu.swu.rbac.model.Role">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <!--
+    RoleWithPermissionsResultMap - 包含权限信息
+    教学点：
+    - collection映射权限集合
+    - 处理多对多关系（角色 -> 权限）
+    -->
+    <resultMap id="RoleWithPermissionsResultMap" type="cn.edu.swu.rbac.model.Role" extends="BaseResultMap">
+        <collection property="permissions" ofType="cn.edu.swu.rbac.model.Permission">
+            <id column="permission_id" property="id"/>
+            <result column="permission_name" property="name"/>
+            <result column="permission_description" property="description"/>
+            <result column="permission_resource" property="resource"/>
+            <result column="permission_action" property="action"/>
+            <result column="permission_created_at" property="createdAt"/>
+            <result column="permission_updated_at" property="updatedAt"/>
+        </collection>
+    </resultMap>
+
+    <!--
+    根据用户ID查询角色
+    教学点：通过关联表查询
+    -->
+    <select id="selectByUser" resultMap="BaseResultMap">
+        SELECT r.*
+        FROM roles r
+                 INNER JOIN user_role ur ON r.id = ur.role_id
+        WHERE ur.user_id = #{userId}
+        ORDER BY r.id
+    </select>
+
+    <!--
+    根据ID查询角色及其权限信息
+    教学点：
+    - LEFT JOIN处理多对多关系
+    - collection映射一对多关系
+    -->
+    <select id="selectWithPermissions" resultMap="RoleWithPermissionsResultMap">
+        SELECT
+            r.id,
+            r.name,
+            r.description,
+            r.created_at,
+            r.updated_at,
+            p.id AS permission_id,
+            p.name AS permission_name,
+            p.description AS permission_description,
+            p.resource AS permission_resource,
+            p.action AS permission_action,
+            p.created_at AS permission_created_at,
+            p.updated_at AS permission_updated_at
+        FROM roles r
+                 LEFT JOIN role_permission rp ON r.id = rp.role_id
+                 LEFT JOIN permissions p ON rp.permission_id = p.id
+        WHERE r.id = #{id}
+    </select>
+
+    <!--
+    查询所有角色及其权限信息
+    教学点：
+    - N+1查询问题：如果使用嵌套查询（select属性），会导致N+1问题
+    - 解决方案：使用LEFT JOIN一次性获取所有数据（当前实现）
+    - 注意：这种方法适用于数据量不大的场景
+    -->
+    <select id="selectAllWithPermissions" resultMap="RoleWithPermissionsResultMap">
+        SELECT
+            r.id,
+            r.name,
+            r.description,
+            r.created_at,
+            r.updated_at,
+            p.id AS permission_id,
+            p.name AS permission_name,
+            p.description AS permission_description,
+            p.resource AS permission_resource,
+            p.action AS permission_action,
+            p.created_at AS permission_created_at,
+            p.updated_at AS permission_updated_at
+        FROM roles r
+                 LEFT JOIN role_permission rp ON r.id = rp.role_id
+                 LEFT JOIN permissions p ON rp.permission_id = p.id
+        ORDER BY r.id
+    </select>
+
+</mapper>

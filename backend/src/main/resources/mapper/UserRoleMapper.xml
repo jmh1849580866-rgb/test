@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+UserRoleMapper XML映射文件
+教学点：
+1. 批量插入 - 使用foreach实现批量操作
+2. 动态SQL - foreach的使用
+3. 性能优化 - 批量操作减少数据库往返
+-->
+<mapper namespace="cn.edu.swu.rbac.mapper.UserRoleMapper">
+
+    <!--
+    批量为用户分配角色
+    教学点：
+    - foreach循环实现批量插入
+    - item: 循环变量名
+    - collection: 要遍历的集合
+    - separator: 分隔符
+    -->
+    <insert id="batchInsert">
+        INSERT INTO user_role (user_id, role_id)
+        VALUES
+        <foreach collection="roleIds" item="roleId" separator=",">
+            (#{userId}, #{roleId})
+        </foreach>
+    </insert>
+
+    <!--
+   删除用户的指定角色
+   教学点：简单的 DELETE 操作
+   -->
+    <delete id="deleteByUserAndRole">
+        DELETE FROM user_role
+        WHERE user_id = #{userId} AND role_id = #{roleId}
+    </delete>
+
+
+</mapper>

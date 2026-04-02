@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!--
+PermissionMapper XML映射文件
+教学点：
+1. 嵌套查询 - 通过多个SELECT实现关联
+2. N+1问题演示和解决方案
+3. 复杂的多对多关系查询
+-->
+<mapper namespace="cn.edu.swu.rbac.mapper.PermissionMapper">
+
+    <!--
+    Permission基础resultMap
+    -->
+    <resultMap id="BaseResultMap" type="cn.edu.swu.rbac.model.Permission">
+        <id column="id" property="id"/>
+        <result column="name" property="name"/>
+        <result column="description" property="description"/>
+        <result column="resource" property="resource"/>
+        <result column="action" property="action"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <!--
+    根据角色ID查询权限
+    教学点：通过关联表查询
+    -->
+    <select id="selectByRole" resultMap="BaseResultMap">
+        SELECT p.*
+        FROM permissions p
+                 INNER JOIN role_permission rp ON p.id = rp.permission_id
+        WHERE rp.role_id = #{roleId}
+        ORDER BY p.resource, p.action
+    </select>
+
+    <!--
+    根据用户ID查询所有权限（通过用户的角色）
+    教学点：多层关联查询（用户 -> 角色 -> 权限）
+    这是典型的RBAC权限查询场景
+    -->
+    <select id="selectByUser" resultMap="BaseResultMap">
+        SELECT DISTINCT p.*
+        FROM permissions p
+                 INNER JOIN role_permission rp ON p.id = rp.permission_id
+                 INNER JOIN user_role ur ON rp.role_id = ur.role_id
+        WHERE ur.user_id = #{userId}
+        ORDER BY p.resource, p.action
+    </select>
+
+</mapper>

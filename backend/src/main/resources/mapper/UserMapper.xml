@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+        <!--
+        UserMapper XML映射文件
+        教学点：
+        1. resultMap - 复杂对象映射（collection）
+        2. 动态SQL - <if>, <where>, <choose>
+        3. 关联查询 - 处理一对多和多对多关系
+        4. 分页查询 - LIMIT和OFFSET的使用
+        -->
+<mapper namespace="cn.edu.swu.rbac.mapper.UserMapper">
+
+    <!--
+    User基础resultMap
+    教学点：简单的字段映射
+    -->
+    <resultMap id="BaseResultMap" type="cn.edu.swu.rbac.model.User">
+        <id column="id" property="id"/>
+        <result column="username" property="username"/>
+        <result column="password" property="password"/>
+        <result column="email" property="email"/>
+        <result column="enabled" property="enabled"/>
+        <result column="created_at" property="createdAt"/>
+        <result column="updated_at" property="updatedAt"/>
+    </resultMap>
+
+    <!--
+    UserWithRolesResultMap - 包含角色信息
+    教学点：
+    - collection - 处理一对多关系（用户拥有多个角色）
+    - ofType - 集合中对象的类型
+    -->
+    <resultMap id="UserWithRolesResultMap" type="cn.edu.swu.rbac.model.User" extends="BaseResultMap">
+        <!--
+        collection映射用户的角色集合
+        教学点：
+        - property: Java实体类中的属性名
+        - column: 数据库列名
+        - javaType: Java类型
+        - ofType: 集合元素的类型
+        -->
+        <collection property="roles" ofType="cn.edu.swu.rbac.model.Role">
+            <id column="role_id" property="id"/>
+            <result column="role_name" property="name"/>
+            <result column="role_description" property="description"/>
+            <result column="role_created_at" property="createdAt"/>
+            <result column="role_updated_at" property="updatedAt"/>
+        </collection>
+    </resultMap>
+
+    <!--
+    根据ID查询用户及其角色信息
+    教学点：LEFT JOIN处理多对多关系
+    -->
+    <select id="selectWithRoles" resultMap="UserWithRolesResultMap">
+        SELECT
+            u.id,
+            u.username,
+            u.password,
+            u.email,
+            u.enabled,
+            u.created_at,
+            u.updated_at,
+            r.id AS role_id,
+            r.name AS role_name,
+            r.description AS role_description,
+            r.created_at AS role_created_at,
+            r.updated_at AS role_updated_at
+        FROM users u
+                 LEFT JOIN user_role ur ON u.id = ur.user_id
+                 LEFT JOIN roles r ON ur.role_id = r.id
+        WHERE u.id = #{id}
+    </select>
+
+    <!--
+   根据多个 ID 查询用户
+   教学点：<foreach>遍历集合，实现 IN 查询
+   -->
+    <select id="selectByIds" resultMap="BaseResultMap">
+        SELECT * FROM users
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY created_at DESC
+    </select>
+
+
+    <!--
+    根据用户名查询用户及其角色信息
+    用于登录时加载用户的权限信息
+    -->
+    <select id="selectByUsernameWithRoles" resultMap="UserWithRolesResultMap">
+        SELECT
+            u.id,
+            u.username,
+            u.password,
+            u.email,
+            u.enabled,
+            u.created_at,
+            u.updated_at,
+            r.id AS role_id,
+            r.name AS role_name,
+            r.description AS role_description,
+            r.created_at AS role_created_at,
+            r.updated_at AS role_updated_at
+        FROM users u
+                 LEFT JOIN user_role ur ON u.id = ur.user_id
+                 LEFT JOIN roles r ON ur.role_id = r.id
+        WHERE u.username = #{username}
+    </select>
+
+    <!--
+    动态查询用户（带条件过滤）
+    教学点：动态SQL的使用
+    - <where> 自动处理WHERE关键字和AND前缀
+    - <if> 条件判断
+    -->
+    <select id="selectByCondition" resultMap="BaseResultMap" parameterType="map">
+        SELECT * FROM users
+        <where>
+            <!-- 用户名模糊查询 -->
+            <if test="username != null and username != ''">
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <!-- 邮箱模糊查询 -->
+            <if test="email != null and email != ''">
+                AND email LIKE CONCAT('%', #{email}, '%')
+            </if>
+            <!-- 账户状态 -->
+            <if test="enabled != null">
+                AND enabled = #{enabled}
+            </if>
+            <!-- 创建时间范围 -->
+            <if test="startDate != null">
+                AND created_at &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND created_at &lt;= #{endDate}
+            </if>
+        </where>
+        ORDER BY created_at DESC
+    </select>
+
+    <!--
+    分页查询用户
+    教学点：
+    - 动态排序
+    - 分页参数（LIMIT和OFFSET）
+    -->
+    <select id="selectByPage" resultMap="BaseResultMap" parameterType="map">
+        SELECT * FROM users
+        <where>
+            <if test="username != null and username != ''">
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="email != null and email != ''">
+                AND email LIKE CONCAT('%', #{email}, '%')
+            </if>
+            <if test="enabled != null">
+                AND enabled = #{enabled}
+            </if>
+        </where>
+
+        <!-- 动态排序 -->
+        <choose>
+            <when test="orderBy != null and orderBy != ''">
+                ORDER BY ${orderBy}
+                <if test="orderDirection != null and orderDirection != ''">
+                    ${orderDirection}
+                </if>
+            </when>
+            <otherwise>
+                ORDER BY created_at DESC, id DESC
+            </otherwise>
+        </choose>
+
+        <!-- 分页 -->
+        <if test="pageSize != null and offset != null">
+            LIMIT #{pageSize} OFFSET #{offset}
+        </if>
+    </select>
+
+    <!--
+    统计用户数量（用于分页）
+    -->
+    <select id="countUsers" resultType="int" parameterType="map">
+        SELECT COUNT(*) FROM users
+        <where>
+            <if test="username != null and username != ''">
+                AND username LIKE CONCAT('%', #{username}, '%')
+            </if>
+            <if test="email != null and email != ''">
+                AND email LIKE CONCAT('%', #{email}, '%')
+            </if>
+            <if test="enabled != null">
+                AND enabled = #{enabled}
+            </if>
+        </where>
+    </select>
+    <!--
+  根据多个 ID 查询用户
+  教学点：<foreach>遍历集合，实现 IN 查询
+  -->
+    <select id="selectByIdsInternal" resultMap="BaseResultMap">
+        SELECT * FROM users
+        WHERE id IN
+        <foreach collection="ids" item="id" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+        ORDER BY created_at DESC
+    </select>
+
+</mapper>

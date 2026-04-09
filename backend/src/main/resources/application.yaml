@@ -1,45 +1,73 @@
 spring:
   application:
-    name: rbac-system
+    name: swu-rbac
 
-  # 数据源配置 - H2 数据库配置
+  # 数据源配置（H2内存数据库）
   datasource:
-    url: jdbc:h2:mem:rbacdb
+    url: jdbc:h2:mem:rbacdb-${random.uuid}
     driver-class-name: org.h2.Driver
     username: root
     password: 123
 
-  # H2 控制台配置
+  # H2数据库控制台配置
   h2:
     console:
       enabled: true
       path: /h2-console
 
-   # SQL初始化配置
+  # SQL初始化配置
   sql:
     init:
       mode: always
       schema-locations: classpath:database/schema.sql
       data-locations: classpath:database/data.sql
 
-# MyBatis 配置
+# MyBatis配置
 mybatis:
-  # Mapper XML 文件位置
+  # Mapper XML文件位置
   mapper-locations: classpath:mapper/*.xml
   # 实体类别名包路径
   type-aliases-package: cn.edu.swu.rbac.model
   configuration:
     # 驼峰命名转换（下划线转驼峰）
     map-underscore-to-camel-case: true
-    # 启用 MyBatis 日志（SQL 执行日志）
+    # 启用MyBatis日志（SQL执行日志）
     log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
+# JWT配置
+jwt:
+  # JWT密钥（至少256位）
+  secret: mySecretKeyForJWTTokenGenerationMustBeAtLeast256BitsLongForSecurity
+  # JWT过期时间（毫秒）默认24小时
+  expiration: 86400000
+  # JWT请求头名称
+  header: Authorization
+  # JWT token前缀
+  prefix: Bearer
 
-
-
-# 服务器配置
-server:
-  port: 8080
+# SpringDoc OpenAPI (Swagger) 配置
+springdoc:
+  # API文档路径 - 使用默认路径避免冲突
+  api-docs:
+    enabled: true
+  # Swagger UI路径
+  swagger-ui:
+    path: /swagger-ui.html
+    # 启用Swagger UI
+    enabled: true
+    # 默认展开的标签
+    default-models-expand-depth: 2
+    # 显示请求持续时间
+    display-request-duration: true
+    # 启用深度链接
+    deep-linking: true
+    # 启用尝试
+    try-it-out-enabled: true
+    # 按标签排序
+    operations-sorter: method
+    tags-sorter: alpha
+  # 显示actuator端点
+  show-actuator: false
 
 # 日志配置
 logging:
@@ -50,3 +78,10 @@ logging:
     org.springframework.jdbc: DEBUG
     # Spring Security日志
     org.springframework.security: DEBUG
+
+# 服务器配置
+server:
+  port: 8080
+  servlet:
+    context-path: /
+

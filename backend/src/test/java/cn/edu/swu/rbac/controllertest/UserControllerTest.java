@@ -1,4 +1,4 @@
-package cn.edu.swu.rbac.controller;
+package cn.edu.swu.rbac.controllertest;
 
 import cn.edu.swu.rbac.dto.response.ApiResponse;
 import cn.edu.swu.rbac.mapper.PermissionMapper;

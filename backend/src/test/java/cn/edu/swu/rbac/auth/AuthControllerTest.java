@@ -1,5 +1,6 @@
-package cn.edu.swu.rbac.controller;
+package cn.edu.swu.rbac.auth;
 
+import cn.edu.swu.rbac.controllertest.AuthController;
 import cn.edu.swu.rbac.dto.request.UserLoginRequest;
 import cn.edu.swu.rbac.dto.request.UserRegisterRequest;
 import cn.edu.swu.rbac.dto.response.ApiResponse;

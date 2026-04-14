@@ -1,4 +1,4 @@
-package cn.edu.swu.rbac.controller;
+package cn.edu.swu.rbac.controllertest;
 
 import cn.edu.swu.rbac.dto.request.UserLoginRequest;
 import cn.edu.swu.rbac.dto.request.UserRegisterRequest;

@@ -1,10 +1,9 @@
-package cn.edu.swu.rbac.controller;
+package cn.edu.swu.rbac.controllertest;
 
 import cn.edu.swu.rbac.dto.response.ApiResponse;
 import cn.edu.swu.rbac.mapper.PermissionMapper;
 import cn.edu.swu.rbac.mapper.RoleMapper;
 import cn.edu.swu.rbac.mapper.RolePermissionMapper;
-import cn.edu.swu.rbac.model.Permission;
 import cn.edu.swu.rbac.model.Role;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;

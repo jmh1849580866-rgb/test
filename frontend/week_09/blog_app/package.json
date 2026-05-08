@@ -1,0 +1,15 @@
+{
+  "name": "blog_app",
+  "version": "1.0.0",
+  "description": "个人博客应用",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}

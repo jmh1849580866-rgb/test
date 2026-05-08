@@ -58,7 +58,7 @@ WHERE action = 'read';
 -- =====================================================
 INSERT INTO users (username, password, email, enabled) VALUES
 -- 管理员账户
-('admin', '$2a$10$N9qo8uLOickgx2ZMRZoMye1j50KGjM5q6jZW.UuCtGFP.VfVCWHnK', 'admin@swu.edu.cn', TRUE),
+('admin', '$2a$13$IgckTAmCBZedhnZdvWdCk.6hHbYijfFuUc9n9Iq0TnB32oQ8qGAqe', 'admin@swu.edu.cn', TRUE),
 -- 普通用户账户
 ('user', '$2a$10$N9qo8uLOickgx2ZMRZoMye1j50KGjM5q6jZW.UuCtGFP.VfVCWHnK', 'user@swu.edu.cn', TRUE),
 -- 访客账户
